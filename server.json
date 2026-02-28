@@ -1,0 +1,45 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.aarishali0/mcp-chart-server",
+  "description": "A Model Context Protocol server for generating charts with a pluggable renderer-adapter architecture.",
+  "repository": {
+    "url": "https://github.com/aarishali0/mcp-chart-server",
+    "source": "github"
+  },
+  "version": "{{VERSION}}",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "mcp-chart-server",
+      "version": "{{VERSION}}",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "RENDER_MODE",
+          "description": "Renderer to use: 'remote' (default), 'local' (Recharts SSR), or 'hybrid' (local first, fallback to remote).",
+          "default": "remote",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        },
+        {
+          "name": "VIS_REQUEST_SERVER",
+          "description": "Custom chart generation service URL for private deployment.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        },
+        {
+          "name": "DISABLED_TOOLS",
+          "description": "Comma-separated list of tool names to disable.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
